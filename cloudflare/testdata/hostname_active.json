@@ -1,0 +1,1 @@
+{"success":true,"errors":[],"messages":[],"result":{"id":"0d89c70d-ad9f-4843-b99f-6cc0252067e9","hostname":"links.customer.net","status":"active","ssl":{"id":"0d89c70d-ad9f-4843-b99f-6cc0252067e0","status":"active","method":"http","type":"dv","settings":{"min_tls_version":"1.2"}}}}

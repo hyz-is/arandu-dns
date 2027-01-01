@@ -1,5 +1,10 @@
 # Upgrade Guide
 
+## v0.3.0
+
+Nothing breaks. `cloudflare.CustomHostnames` is new, and `dns.ProviderError` has
+one more field, `Codes`; a literal of it that names its fields compiles as before.
+
 ## v0.2.0
 
 Nothing breaks. A `Want` without `Takeover` is planned as before, and `Provider`

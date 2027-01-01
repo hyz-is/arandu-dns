@@ -366,6 +366,7 @@ func apiError(status int, reply envelope, decodeErr error) error {
 	codes := map[int]bool{}
 	for _, m := range reply.Errors {
 		codes[m.Code] = true
+		e.Codes = append(e.Codes, m.Code)
 		if m.Message != "" {
 			e.Messages = append(e.Messages, m.Message)
 		}

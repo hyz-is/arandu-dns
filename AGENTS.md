@@ -2,8 +2,9 @@
 
 This is an Arandu package made of pure Go libraries that configure the DNS of a
 customer's domain for a service: the plan of the records to create, change or
-leave (`dns`), the Cloudflare provider and its OAuth client (`cloudflare`), the
-Domain Connect protocol (`domainconnect`) and a provider for tests (`dnstest`).
+leave (`dns`), the Cloudflare provider, its OAuth client and the custom
+hostnames of Cloudflare for SaaS (`cloudflare`), the Domain Connect protocol
+(`domainconnect`) and a provider for tests (`dnstest`).
 It is a Go module somebody `go get`s and imports.
 
 It began as the package skeleton, configured as `hyz-is/dns`, and the HTTP
@@ -63,7 +64,7 @@ It does not read this package after it is installed either, which is why
 
 ```
 (root)         types.go normalize.go plan.go apply.go      the model, the plan, the application
-cloudflare/    provider.go oauth.go                        the API and the OAuth client
+cloudflare/    provider.go oauth.go hostnames.go           the API, the OAuth client, the custom hostnames
 domainconnect/ discover.go safe.go sign.go apply.go template.go
 dnstest/       fake.go                                     a provider in memory
 tests/Unit     the audit of the manifest and the shape of the library

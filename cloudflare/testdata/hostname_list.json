@@ -1,0 +1,1 @@
+{"success":true,"errors":[],"messages":[],"result_info":{"page":1,"per_page":20,"total_pages":1},"result":[{"id":"0d89c70d-ad9f-4843-b99f-6cc0252067e9","hostname":"links.customer.net","status":"active","ssl":{"status":"pending_deployment","method":"http","type":"dv"}}]}

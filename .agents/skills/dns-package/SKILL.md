@@ -69,6 +69,19 @@ plan, err := dns.NewPlan(ctx, provider, zone, wants...)
 report, err := dns.Apply(ctx, provider, plan)
 ```
 
+## Custom hostnames
+
+A customer's name that serves a page or a redirect of the service over HTTPS (not
+only a record that mail servers read) needs a certificate for that name. With the
+service's zone on Cloudflare, `cloudflare.NewCustomHostnames(token, zoneID)` is
+that: `Create` when the customer names it, `Get` until `Ready()`, `Recheck` when
+the CNAME appears, `Delete` when it is no longer used. The token is the service's
+own (Zone, SSL and Certificates, Edit, on the one zone), kept in the environment.
+`ErrHostnameExists` leads to `Find`; `ErrHostnameNotFound` on a `Get` leads to
+`Create` again, because Cloudflare removes what was not validated in seven days.
+Do not turn the feature on for the customer on the CNAME alone: before `Ready()`
+the name answers with a certificate error.
+
 ## Domain Connect
 
 ```go

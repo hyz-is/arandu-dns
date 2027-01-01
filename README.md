@@ -28,7 +28,7 @@ filesystem, no process and no migration.
 | package | what it does |
 | --- | --- |
 | `arandu-dns` | the records a service wants (`dns.Want`), the plan of what to create, change or leave (`dns.NewPlan`), and the application of a confirmed plan (`dns.Apply`) |
-| `arandu-dns/cloudflare` | a provider over the Cloudflare API with a token, and the OAuth client that lets a customer authorize with their own Cloudflare account |
+| `arandu-dns/cloudflare` | a provider over the Cloudflare API with a token, the OAuth client that lets a customer authorize with their own Cloudflare account, and the custom hostnames of Cloudflare for SaaS (`cloudflare.CustomHostnames`) |
 | `arandu-dns/domainconnect` | Domain Connect, the synchronous flow: discover the DNS provider of a domain, build the signed apply address, read and expand a template |
 | `arandu-dns/dnstest` | a provider in memory, for tests, that records every call |
 
@@ -123,6 +123,35 @@ The scopes are `zone.read` and `dns.write` (`cloudflare.DefaultScopes`), the
 same two permissions. Refresh tokens are never requested. A client that any
 Cloudflare user may authorize must be made public, which Cloudflare requires to
 be verified by a TXT record on the client's domain, and which cannot be undone.
+
+## Custom hostnames (Cloudflare for SaaS)
+
+Records make a customer's name point at the service; serving HTTPS on that name
+takes a certificate for it. When the service's own zone is on Cloudflare, that is
+a custom hostname: the customer publishes one CNAME to the zone, and Cloudflare
+validates the name, issues the certificate and renews it.
+
+```go
+hostnames, err := cloudflare.NewCustomHostnames(token, zoneID) // the service's token and zone
+
+created, err := hostnames.Create(ctx, "links.acme.com")
+if errors.Is(err, cloudflare.ErrHostnameExists) {
+	created, err = hostnames.Find(ctx, "links.acme.com")
+}
+// keep created.ID; later, until it serves:
+now, err := hostnames.Get(ctx, created.ID)
+now.Ready()                                  // validated, and the certificate deployed
+now, err = hostnames.Recheck(ctx, created.ID) // the CNAME just appeared: validate now
+err = hostnames.Delete(ctx, created.ID)
+```
+
+- The token is the service's, with one permission on the one zone: Zone, SSL and
+  Certificates, Edit. It is not a credential a customer gives.
+- Cloudflare for SaaS has to be turned on for the zone, in the dashboard; until
+  then every call is `cloudflare.ErrHostnameQuota`.
+- Cloudflare removes by itself a hostname that was not validated in seven days:
+  `cloudflare.ErrHostnameNotFound` on a `Get` means it has to be created again.
+- Publish the CNAME as "DNS only" when the customer's zone is on Cloudflare too.
 
 ## Domain Connect
 

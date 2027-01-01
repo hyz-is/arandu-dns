@@ -10,6 +10,18 @@ a release is corrected by another release and never by moving a tag.
 
 ## [Unreleased]
 
+## [0.3.0] - 2027-01-01
+
+### Added
+
+- `cloudflare`: `CustomHostnames`, the custom hostnames of a zone of the service
+  (Cloudflare for SaaS), so a name of a customer's domain that is a CNAME to it
+  answers over HTTPS. `NewCustomHostnames`, `Create` (domain validation by HTTP,
+  which Cloudflare answers itself), `Get`, `Find`, `Recheck` and `Delete`;
+  `CustomHostname.Ready`; and the errors `ErrHostnameExists`,
+  `ErrHostnameNotFound` and `ErrHostnameQuota`.
+- `ProviderError.Codes`: the provider's own error codes.
+
 ## [0.2.0] - 2026-11-21
 
 ### Added

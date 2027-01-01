@@ -145,6 +145,8 @@ type ProviderError struct {
 	// Status is the HTTP status, or zero when the call never got an answer.
 	Status   int
 	Messages []string
+	// Codes are the provider's own error codes, in the order of the answer.
+	Codes []int
 	// Err is one of the sentinel errors above, or nil.
 	Err error
 }
